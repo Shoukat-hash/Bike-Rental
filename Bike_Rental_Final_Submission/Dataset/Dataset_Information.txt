@@ -1,0 +1,46 @@
+Bike Sharing Dataset
+====================
+
+Source: Capital Bikeshare hourly trip counts for Washington, D.C., 2011–2012.
+Dataset documentation: Readme.txt in this folder.
+Modeling file: hour.csv, 17,379 hourly observations and 17 columns.
+The accompanying day.csv contains daily aggregates. This notebook uses hour.csv.
+
+Field definitions
+-----------------
+instant    Record ID
+dteday     Calendar date
+season     Season code (1 spring, 2 summer, 3 fall, 4 winter)
+yr         Year code (0 for 2011, 1 for 2012)
+mnth       Month (1–12)
+hr         Hour (0–23)
+holiday    Holiday indicator
+weekday    Day-of-week code (0–6)
+workingday Workday indicator
+weathersit Weather category (1–4), from clear conditions to severe weather
+temp       Normalized temperature
+atemp      Normalized apparent temperature
+hum        Normalized relative humidity
+windspeed  Normalized wind speed
+casual     Casual rentals
+registered Registered rentals
+cnt        Total hourly rentals, the regression target
+
+Model inputs and chronology
+---------------------------
+The notebook sorts observations by date and hour and models hourly counts.
+It excludes casual and registered because their sum is the target, instant
+because it is a record ID, and atemp because of its strong correlation with
+temp. Date and hour establish chronological order. Hour, month, and weekday
+contribute through sine/cosine features. Season and weather are one-hot
+encoded. The original CSV is preserved.
+
+Training: 9,732 observations for model development and tuning.
+Validation: the next 2,433 observations for comparison and selection.
+Final test: the last 5,214 observations, from May 27 to December 31, 2012.
+
+Citation from the bundled dataset documentation
+-----------------------------------------------
+Hadi Fanaee-T and Joao Gama, “Event labeling combining ensemble detectors
+and background knowledge,” Progress in Artificial Intelligence.
+DOI: 10.1007/s13748-013-0040-3.

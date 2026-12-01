@@ -1,0 +1,4 @@
+Dataset source (UCI Bike Sharing): https://archive.ics.uci.edu/dataset/275/bike+sharing+dataset
+Research dataset DOI: https://doi.org/10.24432/C5W894
+Presentation/video Google Drive link: NOT PROVIDED - add after uploading recording if required.
+Other links: none.
